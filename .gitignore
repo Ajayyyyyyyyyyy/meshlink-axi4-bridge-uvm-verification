@@ -1,0 +1,49 @@
+# EDA tool / simulator artifacts (Cadence Xcelium and general SystemVerilog sim junk)
+*.log
+*.history
+*.key
+*.diag
+*.trn
+*.shm/
+*.shm.*
+INCA_libs/
+xcelium.d/
+xrun.d/
+.simvision/
+simvision.log
+cds.lib
+hdl.var
+*.vdb
+*.vsd
+*.vpd
+
+# Waveforms / dumps
+waves*
+*.vcd
+*.fsdb
+*.wlf
+*.shm
+
+# Simulation logs and regression output
+sim/logs/
+*.transcript
+covwork/
+coverage/
+urgReport/
+*.ucd
+*.ucm
+
+# UVM / misc scratch
+*.o
+*.so
+*.exe
+*.obj
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp

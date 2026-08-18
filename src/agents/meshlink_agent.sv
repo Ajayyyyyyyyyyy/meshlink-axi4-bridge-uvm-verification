@@ -1,11 +1,15 @@
 //------------------------------------------------------------------------------
 // meshlink_agent.sv
 //
-// Standard UVM active agent wiring: sequencer <-> driver, plus the monitor.
-// A single agent owns both channels of meshlink_if (request out, response
-// in) since MeshLink is point-to-point between one initiator and the
-// MeshLink2AXI bridge under test - there is no need for separate initiator
-// / target agents.
+// Standard UVM active agent wiring: sequencer <-> driver. A single agent
+// owns both channels of meshlink_if (request out, response in) since
+// MeshLink is point-to-point between one initiator and the MeshLink2AXI
+// bridge under test - there is no need for separate initiator / target
+// agents.
+//
+// The response-side monitor (which reconstructs response packets off
+// meshlink_if for the scoreboard) is omitted from this excerpt - see the
+// README.
 //------------------------------------------------------------------------------
 
 `ifndef MESHLINK_AGENT_SV
@@ -19,7 +23,6 @@ class meshlink_agent extends uvm_agent;
 
   meshlink_sequencer sequencer;
   meshlink_driver     driver;
-  meshlink_monitor    monitor;
 
   function new(string name = "meshlink_agent", uvm_component parent = null);
     super.new(name, parent);
@@ -27,8 +30,6 @@ class meshlink_agent extends uvm_agent;
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-
-    monitor = meshlink_monitor::type_id::create("monitor", this);
 
     if (get_is_active() == UVM_ACTIVE) begin
       sequencer = meshlink_sequencer::type_id::create("sequencer", this);

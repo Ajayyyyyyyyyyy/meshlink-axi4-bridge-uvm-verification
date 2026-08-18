@@ -2,6 +2,11 @@
 # Makefile - Cadence Xcelium regression flow for the MeshLink2AXI UVM
 # verification environment.
 #
+# This repo is a curated excerpt (see README) - the DUT, top-level testbench
+# module, and AXI4 side of the bridge are intentionally not included, so
+# this Makefile shows the intended regression flow rather than something
+# directly runnable as-is.
+#
 # Usage:
 #   make compile                 # elaborate the testbench (xrun -elaborate)
 #   make test TEST=<test_name>   # run a single test, e.g.:
@@ -12,9 +17,6 @@
 #
 # Individual test names (see src/tests/):
 #   write_readback_test
-#   burst_read_sweep_test
-#   addr_granularity_test
-#   atomic_ops_test
 #-------------------------------------------------------------------------------
 
 XRUN        := xrun
@@ -36,24 +38,17 @@ COMPILE_OPTS := \
 	-incdir $(SRC_DIR) \
 	-incdir $(SRC_DIR)/env \
 	-incdir $(SRC_DIR)/agents \
-	-incdir $(SRC_DIR)/tests \
-	-incdir $(SRC_DIR)/top
+	-incdir $(SRC_DIR)/tests
 
-# Compile order matters: the interface files are standalone compilation
-# units and must be visible before the package that references virtual
-# interface handles of their types.
+# Compile order matters: the interface file is a standalone compilation
+# unit and must be visible before the package that references virtual
+# interface handles of its type.
 SRC_FILES := \
 	$(SRC_DIR)/env/meshlink_if.sv \
-	$(SRC_DIR)/top/axi4_if.sv \
-	$(SRC_DIR)/meshlink_pkg.sv \
-	$(SRC_DIR)/top/meshlink2axi_dut_stub.sv \
-	$(SRC_DIR)/top/tb_top.sv
+	$(SRC_DIR)/meshlink_pkg.sv
 
 REGRESSION_TESTS := \
-	write_readback_test \
-	burst_read_sweep_test \
-	addr_granularity_test \
-	atomic_ops_test
+	write_readback_test
 
 .PHONY: all compile test regress waves clean help
 

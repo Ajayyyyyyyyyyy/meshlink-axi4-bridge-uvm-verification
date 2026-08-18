@@ -20,9 +20,9 @@ package meshlink_pkg;
   `include "env/meshlink_sequences.sv"
   `include "env/meshlink_scoreboard.sv"
 
-  // ---- Agents: driver, monitor, agent wrapper --------------------------
+  // ---- Agents: driver + agent wrapper ------------------------------------
+  // The response-side monitor is omitted from this excerpt — see README.
   `include "agents/meshlink_driver.sv"
-  `include "agents/meshlink_monitor.sv"
   `include "agents/meshlink_agent.sv"
 
   // ---- Env top ----------------------------------------------------------
@@ -31,9 +31,6 @@ package meshlink_pkg;
   // ---- Tests --------------------------------------------------------------
   `include "tests/base_test.sv"
   `include "tests/write_readback_test.sv"
-  `include "tests/burst_read_sweep_test.sv"
-  `include "tests/addr_granularity_test.sv"
-  `include "tests/atomic_ops_test.sv"
 
 endpackage : meshlink_pkg
 
